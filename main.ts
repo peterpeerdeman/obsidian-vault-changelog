@@ -99,7 +99,8 @@ export default class Changelog extends Plugin {
       })
       // include only if file is marked to be published
       .filter(function (recentlyEditedFile) {
-        const frontMatter = cache.getFileCache(recentlyEditedFile).frontmatter;
+        // getFileCache returns null for files not (yet) indexed
+        const frontMatter = cache.getFileCache(recentlyEditedFile)?.frontmatter;
         if (frontMatter && frontMatter.publish === true) {
           return true;
         }
